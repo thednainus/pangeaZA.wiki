@@ -37,9 +37,9 @@ Use R script [1.2_SA_getting_data_part2.R](https://github.com/thednainus/pangeaZ
 ## **Step 4** 
 
 Subtype sequences by gene using [COMET HIV-1](https://comet.lih.lu/index.php?cat=hiv1).
-Results after running COMET. Files containing results were saved [here](https://github.com/thednainus/pangeaZA/tree/master/Analyses/Subtyping/SouthAfrica).
+Results after running COMET. For file containing results, please contact Fabricia F. Nascimento (thednainus@yahoo.com). Before contacting Fabricia, please contact [PANGEA](https://www.pangea-hiv.org/) for getting permission to have access to the data. 
 
-Numbers listed in table below was observed when running script [2_SA_subtyping.R](https://github.com/thednainus/pangeaZA/blob/master/Analyses/Scripts/R-scripts/South_Africa/2_SA_subtyping.R). I also used this script to save only sequences classified as subtype C as FASTA format. 
+Numbers listed in table below was observed when running script [2_SA_subtyping.R](https://github.com/thednainus/pangeaZA/blob/master/Analyses/Scripts/R-scripts/South_Africa/2_SA_subtyping.R). This script was also used to save only sequences classified as subtype C as FASTA format. 
 
 | Gene   | Subtype C  | non-subtype C  |
 | -------|:----------:| :-------------:|
@@ -65,13 +65,13 @@ efetch -format fasta > GenBank_SAexcluded.fasta
 
 ## **Step 6**
 
-I got the all FASTA sequences from the latest extract of PANGEA dataset from 2019-04-16. I excluded all sequences from South Africa and in which country was unknown.
+We got all FASTA sequences from the latest extract of PANGEA dataset from 2019-04-16 and excluded all sequences from South Africa and in which country was unknown.
 
 Use R script [3_SA_convert_PANGEA_toFASTA.R](https://github.com/thednainus/pangeaZA/blob/master/Analyses/Scripts/R-scripts/South_Africa/3_SA_convert_PANGEA_toFASTA.R)
 
 ## **Step 7**
 
-Convert FASTA sequences (GenBank and PANGEA) to a blast database. Note that you run the command below for each fasta file to create a database. For more information on these commands see [BLAST command line applications](https://www.ncbi.nlm.nih.gov/books/NBK279690/).
+Convert FASTA sequences (GenBank and PANGEA) to a blast database. Note that you should run the command below for each fasta file to create a database. For more information on these commands see [BLAST command line applications](https://www.ncbi.nlm.nih.gov/books/NBK279690/).
 
 ```bash
 makeblastdb -in mydb.fasta -dbtype nucl -parse_seqids
@@ -84,13 +84,13 @@ _Total of sequences in GenBank database:_ 776,969
 
 _Total of sequences in PANGEA database:_ 9,602
 
-**OBS.:** I replaced all "?" symbol in PANGEA FASTA sequences by "N" as blast/makeblast return an error message when "?" is present in the sequence. 
+**OBS.:** All "?" symbol in PANGEA FASTA sequences was replaced by "N" as blast/makeblast return an error message when "?" was present in the sequence. 
 
 
 
 ## **Step 8**
 
-Merge GenBank and PANGEA databases into a single database. I used the following command in terminal, also using [BLAST command line applications](https://www.ncbi.nlm.nih.gov/books/NBK279690/).
+Merge GenBank and PANGEA databases into a single database. We used the following command in terminal, also using [BLAST command line applications](https://www.ncbi.nlm.nih.gov/books/NBK279690/).
 
 ```bash
 blastdb_aliastool -dblist "mydb1 mydb2"
@@ -106,7 +106,7 @@ _Total sequences in the merged database:_ 786,571
 
 _blastn_ for _pol_, _gag_ and _env_ genes to select close global reference (CGR) sequences.
 
-Command line used in terminal using [BLAST command line applications](https://www.ncbi.nlm.nih.gov/books/NBK279690/). Below is an example, and respective file names for query and output should be changed.
+Command line used in terminal using [BLAST command line applications](https://www.ncbi.nlm.nih.gov/books/NBK279690/). Below is an example, and respective file names for query and output should be changed for your own dataset.
 
 ```bash
 blastn -db merged_HIV_db_noSA
@@ -137,9 +137,9 @@ Get data for CGR sequences: metadata and FASTA sequence.
 
 Use Python script [getGenBank.py](https://github.com/thednainus/pangeaZA/blob/master/Analyses/Scripts/Python-scripts/getGenBank.py).
 
-**OBS.:** Before running this script I manually split results obtained in **Step 10**: I separated into two different files IDs from GenBank accession numbers and IDs from PANGEA data. **For this Python script I only use as input GenBank accession numbers.**
+**OBS.:** Before running this script results obtained in **Step 10** was manually split : We separated into two different files the IDs from GenBank accession numbers and IDs from PANGEA data. **For this Python script we only used as input GenBank accession numbers.**
 
-Metadata I am collecting are sampling date and country. Note that to I also save IDs in which country is not available. However, I manually removed these CGR sequences from alignment.
+Metadata we were interested in collecting were sampling date and country. Note that to we also saved IDs in which country was not available. However, we manually removed these CGR sequences from alignment.
 
 **Country was not available for the following CGR sequences:**
 
@@ -151,7 +151,7 @@ _env_ gene: AX457084; AX457092; FW420571; FW503062; GM836357; KR608875; KC894134
 
 **OTHER SEQUENCES THAT WAS REMOVED**
 
-I also removed CGR sequences in which was in one of the following category: non-functional provirus, non-functional genes, truncated and hypermutated sequences:
+We also removed CGR sequences in which was in one of the following category: non-functional provirus, non-functional genes, truncated and hypermutated sequences:
 
 _gag_ gene: AY857000; AY857051; AY857062; AY857070; and AY857170
 
@@ -168,34 +168,34 @@ Get fasta sequences for PANGEA CGRs using R script [4_SA_get_PANGEA_CGR.R](https
 
 ## **The case of _env_ gene**
 
-When running Python scripts (**steps 10 and 11**) for the _env_ gene, I noticed a very high number of CGR sequences compared to _gag_ and _pol_ genes. Because of that, and after discussing with Erik, we decided to run **steps 9 to 11** on an aligned version of the _env_ gene. I used [GeneCutter](https://www.hiv.lanl.gov/content/sequence/GENE_CUTTER/cutter.html) to align sequences.
+When running Python scripts (**steps 10 and 11**) for the _env_ gene, we noticed a very high number of CGR sequences compared to _gag_ and _pol_ genes. Because of that, we decided to run **steps 9 to 11** on an aligned version of the _env_ gene. I used [GeneCutter](https://www.hiv.lanl.gov/content/sequence/GENE_CUTTER/cutter.html) to align sequences.
 
 **What is the difference?**
 
-In the aligned version of the _env_ gene, I manually removed three hypervariable regions in which seem the cause of having so many CGR sequences for _env_. I used [AliView](http://ormbunkar.se/aliview/) to check alignment and remove hypervariable regions. The "new" _env_ alignment was used a input in **step 9**.
+In the aligned version of the _env_ gene, we manually removed three hypervariable regions in which seemed the cause of having so many CGR sequences for _env_. I used [AliView](http://ormbunkar.se/aliview/) to check alignment and remove hypervariable regions. The "new" _env_ alignment was used a input in **step 9**.
 
 
 ## **Step 12**
 
-I manually merged genetic sequences for South Africa, CGRs and outgroup sequences into a single file for _gag_, _pol_ and _env_ genes and aligned them using [GeneCutter](https://www.hiv.lanl.gov/content/sequence/GENE_CUTTER/cutter.html). I always check the box for _insert HXB2(K03455) for HIV-1_ and _do not translate_. The HXB2 sequence is necessary for checking for drug resistance sites.
+We manually merged genetic sequences for South Africa, CGRs and outgroup sequences into a single file for _gag_, _pol_ and _env_ genes and aligned them using [GeneCutter](https://www.hiv.lanl.gov/content/sequence/GENE_CUTTER/cutter.html). The box for _insert HXB2(K03455) for HIV-1_ and _do not translate_ was checked. The HXB2 sequence was necessary for checking for drug resistance sites.
 
 
-After getting the alignment using [GeneCutter](https://www.hiv.lanl.gov/content/sequence/GENE_CUTTER/cutter.html), I manually removed all columns in which the majority of sequences have a gap. However, I left sequence HXB2 intact (and respective columns in the rest of the alignment) because the [big.phylo R package](https://github.com/olli0601/big.phylo) requires the HXB2 sequence to check for drug resistance sites in a sequence alignment.
+After getting the alignment using [GeneCutter](https://www.hiv.lanl.gov/content/sequence/GENE_CUTTER/cutter.html), we manually removed all columns in which the majority of sequences had a gap. However, we left sequence HXB2 intact (and respective columns in the rest of the alignment) because the [big.phylo R package](https://github.com/olli0601/big.phylo) requires the HXB2 sequence to check for drug resistance sites in a sequence alignment.
 
-**OBS.:** I also checked alignment using [AliView](http://ormbunkar.se/aliview/) and manually align regions of the alignment that seems misaligned. 
+**OBS.:** We also checked alignment using [AliView](http://ormbunkar.se/aliview/) and manually aligned regions of the alignment that seemed misaligned. 
 
 
 ## **Step 13**
 
-I removed drug resistance sites using script [5_SA_remove_drugResistance.R](https://github.com/thednainus/pangeaZA/blob/master/Analyses/Scripts/R-scripts/South_Africa/5_SA_remove_drugResistance.R).
+We removed drug resistance sites using script [5_SA_remove_drugResistance.R](https://github.com/thednainus/pangeaZA/blob/master/Analyses/Scripts/R-scripts/South_Africa/5_SA_remove_drugResistance.R).
 
-After getting the alignment with the drug resistance sites removed, I removed sequence HXB2 from alignment, and finished removing columns in the alignment in which the vast majority of sequences have a gap. Note that I always keep the codon triplets in the sequence alignment. You can see your alignment by codon at the DNA level using [AliView](http://ormbunkar.se/aliview/).
+After getting the alignment with the drug resistance sites masked, we removed sequence HXB2 from alignment, and finished removing columns in the alignment in which the vast majority of sequences had a gap. Note that we always keep the codon triplets in the sequence alignment. You can see your alignment by codon using [AliView](http://ormbunkar.se/aliview/).
 
 ## **Step 14**
 
-I used the alignment generated in **Step 13** with [RDP4](http://web.cbio.uct.ac.za/~darren/rdp.html) to detect potential recombinant sequences.
+We used the alignment generated in **Step 13** with [RDP4](http://web.cbio.uct.ac.za/~darren/rdp.html) to detect potential recombinant sequences.
 
-The following sequences were removed from alignment because of they are potential recombinants:
+The following sequences were removed from alignment because they are potential recombinants:
 
 **_gag_ gene:**
 PG14-ZA100298; PG16-ZA004372 and PG14-ZA100948
@@ -205,12 +205,12 @@ PG16-BW002602_CGR; PG14-ZA103040; PG14-ZA102068 and PG14-ZA101735
 
 **_env_ gene:**
 
-When I first run RDP4 in the _env_ alignment, I noticed that many sequences were classified as recombinants. However, many of them has the warning message suggesting that sequences PG14-ZA100090 and/or PG14-ZA100010 could actually be the recombinant sequences. I then decided to remove these two sequences from the alignment and re-run RDP4. After that the following sequences were removed: PG14-ZA100182; PG14-ZA100051; PG16-ZA004241; PG14-ZA102606; PG14-ZA100035; PG16-ZA004248; and HM638784.
+When we first run RDP4 in the _env_ alignment, we noticed that many sequences were classified as recombinants. However, many of them has the warning message suggesting that sequences PG14-ZA100090 and/or PG14-ZA100010 could actually be the recombinant sequences. We then decided to remove these two sequences from the alignment and re-run RDP4. After that the following sequences were removed: PG14-ZA100182; PG14-ZA100051; PG16-ZA004241; PG14-ZA102606; PG14-ZA100035; PG16-ZA004248; and HM638784.
 
 ## **Step 15**
 
-I used [COMET HIV-1](https://comet.lih.lu/index.php?cat=hiv1) to check the subtype for CGR sequences.
-I removed all sequences classified as non-subtype C.
+We used [COMET HIV-1](https://comet.lih.lu/index.php?cat=hiv1) to check the subtype for CGR sequences.
+We removed all sequences classified as non-subtype C.
 
 **_gag_ gene:** 
 AF286229; FJ853540; KC870034; KC870037; KC898992; KC990125; KY847823; PG14-BW000156; PG14-UG501572; and PG15-UG504273
@@ -223,7 +223,7 @@ HQ326126; JF346903; KY345767; KY345749; KY345768; AF286230; AY669747; EF117256; 
 
 ## **Step 16**
 
-Estimate phylogenetic tree for _gag_, _pol_ and _env_ genes. I used HKY+G and two partitions by codon position: one partition for codon 1 and 2, and a second partition for codon 3.
+Estimate phylogenetic tree for _gag_, _pol_ and _env_ genes. We used HKY+G and two partitions by codon position: one partition for codon 1 and 2, and a second partition for codon 3.
 
 
 The table below show the number of outgroup, South African and CGR sequences in the alignment after removing recombinants.
@@ -234,7 +234,7 @@ The table below show the number of outgroup, South African and CGR sequences in 
 | _pol_  | 2          | 2,347          |484     |2,833  |
 | _env_  | 2          | 1,580          |883     |2,465  |
 
-With this alignment, I run the command below using [raxml-ng](https://github.com/amkozlov/raxml-ng) version 0.8.1.
+With this alignment, we run the command below using [raxml-ng](https://github.com/amkozlov/raxml-ng) version 0.8.1.
 
 ```bash
 raxml-ng --parse --msg alignment.fasta --model partitions.txt
@@ -243,7 +243,7 @@ raxml-ng --parse --msg alignment.fasta --model partitions.txt
 # partitions.txt = file containing information for DNA substitution model and partitions
 ```
 
-You can find the files I used with the command above for [_gag_](https://github.com/thednainus/pangeaZA/tree/master/Analyses/Alignments/South_Africa/byCodon/noRecombinants/gag), [_pol_](https://github.com/thednainus/pangeaZA/tree/master/Analyses/Alignments/South_Africa/byCodon/noRecombinants/pol), and [_env_](https://github.com/thednainus/pangeaZA/tree/master/Analyses/Alignments/South_Africa/byCodon/noRecombinants/env) genes.
+For alignment files that we used, please contact Fabricia F. Nascimento (thednainus@yahoo.com). Before contacting Fabricia, please contact [PANGEA](https://www.pangea-hiv.org/) for getting permission to have access to the data.
 
 Final trees were estimated using alignment in directory **raxml_parse_results_noIdentical**
 
@@ -252,7 +252,7 @@ The raxml-ng command above was used to estimate **memory requirement** and recom
 
 **Identical sequences:**
 
-After running the parse raxml command above, it identified identical sequences within the dataset. For CGR sequences I kept one sequence per identical pair of sequences, but I left identical sequences identified for PANGEA data.
+After running the parse raxml command above, it identified identical sequences within the dataset. For CGR sequences we kept one sequence per identical pair of sequences, but I left identical sequences identified for PANGEA data.
 
 For _gag_ gene, raxml identified 36 duplicates, two of which were from PANGEA data: PG17-ZA001885 = PG17-ZA001880; and PG14-ZA100519 = PG14-ZA100612. The rest of duplicated sequences were from CGRs. 
 
@@ -260,7 +260,7 @@ For _pol_ gene, raxml identified 12 duplicates; all from CGR sequences.
 
 For _env_ gene, raxml identified 43 duplicates; all from CGR sequences.
 
-**OBS.:** When running the parse command above, it also generated a sequence alignment in which no duplicates were present. I used this alignment as a base to create the FINAL alignment to estimate phylogenetic tree (see [below](https://github.com/thednainus/pangeaZA/wiki/Analyses-of-South-Africa-data#final-alignment)).
+**OBS.:** When running the parse command above, it also generated a sequence alignment in which no duplicates were present. We used this alignment as a base to create the FINAL alignment to estimate phylogenetic tree (see [below](https://github.com/thednainus/pangeaZA/wiki/Analyses-of-South-Africa-data#final-alignment)).
 
 **IMPORTANT WARNING:**
 
