@@ -10,7 +10,7 @@ Total of 2,804 SA sequences, including duplicates.
 
 After removing duplicated sequences, there are a total of 2,502 sequences.
 
-**OBS.:** I removed sequence PG14-ZA100719 because DNA sequence was literally 2 base pairs. 
+**OBS.:** I removed sequence PG14-ZA100719 because DNA sequence was only 2 base pairs. 
 
 ## **Step 2** 
 
