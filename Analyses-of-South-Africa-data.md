@@ -4,7 +4,7 @@ To analyse South Africa data, I used the latest extract of PANGEA data from 2019
 
 Get all South African sequences and exclude duplicates.
 
-Use R script [1.1_SA_getting_data_part1.R](https://github.com/thednainus/pangea/blob/master/Analyses/Scripts/R-scripts/South_Africa/1.1_SA_getting_data_part1.R)
+Use R script [1.1_SA_getting_data_part1.R](https://github.com/thednainus/pangeaZA/blob/master/Analyses/Scripts/R-scripts/South_Africa/1.1_SA_getting_data_part1.R)
 
 Total of 2,804 SA sequences, including duplicates.
 
@@ -32,14 +32,14 @@ blastn -query reference_subtype_C_pol.fasta
 
 Get South African sequences in which length >= 800 bp per gene and save them as FASTA format.
 
-Use R script [1.2_SA_getting_data_part2.R](https://github.com/thednainus/pangea/blob/master/Analyses/Scripts/R-scripts/South_Africa/1.2_SA_getting_data_part2.R)
+Use R script [1.2_SA_getting_data_part2.R](https://github.com/thednainus/pangeaZA/blob/master/Analyses/Scripts/R-scripts/South_Africa/1.2_SA_getting_data_part2.R)
 
 ## **Step 4** 
 
 Subtype sequences by gene using [COMET HIV-1](https://comet.lih.lu/index.php?cat=hiv1).
-Results after running COMET. Files containing results were saved [here](https://github.com/thednainus/pangea/tree/master/Analyses/Subtyping/SouthAfrica).
+Results after running COMET. Files containing results were saved [here](https://github.com/thednainus/pangeaZA/tree/master/Analyses/Subtyping/SouthAfrica).
 
-Numbers listed in table below was observed when running script [2_SA_subtyping.R](https://github.com/thednainus/pangea/blob/master/Analyses/Scripts/R-scripts/South_Africa/2_SA_subtyping.R). I also used this script to save only sequences classified as subtype C as FASTA format. 
+Numbers listed in table below was observed when running script [2_SA_subtyping.R](https://github.com/thednainus/pangeaZA/blob/master/Analyses/Scripts/R-scripts/South_Africa/2_SA_subtyping.R). I also used this script to save only sequences classified as subtype C as FASTA format. 
 
 | Gene   | Subtype C  | non-subtype C  |
 | -------|:----------:| :-------------:|
@@ -67,7 +67,7 @@ efetch -format fasta > GenBank_SAexcluded.fasta
 
 I got the all FASTA sequences from the latest extract of PANGEA dataset from 2019-04-16. I excluded all sequences from South Africa and in which country was unknown.
 
-Use R script [3_SA_convert_PANGEA_toFASTA.R](https://github.com/thednainus/pangea/blob/master/Analyses/Scripts/R-scripts/South_Africa/3_SA_convert_PANGEA_toFASTA.R)
+Use R script [3_SA_convert_PANGEA_toFASTA.R](https://github.com/thednainus/pangeaZA/blob/master/Analyses/Scripts/R-scripts/South_Africa/3_SA_convert_PANGEA_toFASTA.R)
 
 ## **Step 7**
 
@@ -123,7 +123,7 @@ blastn -db merged_HIV_db_noSA
 
 Get 3 best matches for each South African sequence.
 
-Use Python script [get_source_IDs.py](https://github.com/thednainus/pangea/blob/master/Analyses/Scripts/Python-scripts/get_source_IDs.py)
+Use Python script [get_source_IDs.py](https://github.com/thednainus/pangeaZA/blob/master/Analyses/Scripts/Python-scripts/get_source_IDs.py)
 
 This script returns two files: One file contains only the list of best matches, the second file contains the query sequence, the best match and order of best match. This second file might be useful in case you want to remove South African sequences from the alignment. In this case, it might be worth to check whether any CGR sequence should also be removed. 
 
@@ -135,7 +135,7 @@ Note that in this python script, you should change country name (to the country 
 
 Get data for CGR sequences: metadata and FASTA sequence.
 
-Use Python script [getGenBank.py](https://github.com/thednainus/pangea/blob/master/Analyses/Scripts/Python-scripts/getGenBank.py).
+Use Python script [getGenBank.py](https://github.com/thednainus/pangeaZA/blob/master/Analyses/Scripts/Python-scripts/getGenBank.py).
 
 **OBS.:** Before running this script I manually split results obtained in **Step 10**: I separated into two different files IDs from GenBank accession numbers and IDs from PANGEA data. **For this Python script I only use as input GenBank accession numbers.**
 
@@ -147,7 +147,7 @@ _gag_ gene: AX457080; AX753181; CQ827728; CQ891779; FW420563; FW503059; and GM83
 
 _pol_ gene: AX457082; AX753183; FW503061; and GM836355.
 
-_env_ gene: AX457084; AX457092; FW420571; FW503062; GM836357; KR608875; KC894134; and HIV1U07237 (This is the results using the "new" _env_ alignment (see [below](https://github.com/thednainus/pangea/wiki/Analyses-of-South-Africa-data#the-case-of-env-gene)).
+_env_ gene: AX457084; AX457092; FW420571; FW503062; GM836357; KR608875; KC894134; and HIV1U07237 (This is the results using the "new" _env_ alignment (see [below](https://github.com/thednainus/pangeaZA/wiki/Analyses-of-South-Africa-data#the-case-of-env-gene)).
 
 **OTHER SEQUENCES THAT WAS REMOVED**
 
@@ -162,7 +162,7 @@ _env_ gene: EF078278; MF109425; MF109486 MF109517; MF109528; MF109535; MF109539;
 
 ### **PANGEA CGR SEQUENCES**
 
-Get fasta sequences for PANGEA CGRs using R script [4_SA_get_PANGEA_CGR.R](https://github.com/thednainus/pangea/blob/master/Analyses/Scripts/R-scripts/South_Africa/4_SA_get_CGR_PANGEA.R)
+Get fasta sequences for PANGEA CGRs using R script [4_SA_get_PANGEA_CGR.R](https://github.com/thednainus/pangeaZA/blob/master/Analyses/Scripts/R-scripts/South_Africa/4_SA_get_CGR_PANGEA.R)
 
 
 
@@ -187,7 +187,7 @@ After getting the alignment using [GeneCutter](https://www.hiv.lanl.gov/content/
 
 ## **Step 13**
 
-I removed drug resistance sites using script [5_SA_remove_drugResistance.R](https://github.com/thednainus/pangea/blob/master/Analyses/Scripts/R-scripts/South_Africa/5_SA_remove_drugResistance.R).
+I removed drug resistance sites using script [5_SA_remove_drugResistance.R](https://github.com/thednainus/pangeaZA/blob/master/Analyses/Scripts/R-scripts/South_Africa/5_SA_remove_drugResistance.R).
 
 After getting the alignment with the drug resistance sites removed, I removed sequence HXB2 from alignment, and finished removing columns in the alignment in which the vast majority of sequences have a gap. Note that I always keep the codon triplets in the sequence alignment. You can see your alignment by codon at the DNA level using [AliView](http://ormbunkar.se/aliview/).
 
@@ -243,7 +243,7 @@ raxml-ng --parse --msg alignment.fasta --model partitions.txt
 # partitions.txt = file containing information for DNA substitution model and partitions
 ```
 
-You can find the files I used with the command above for [_gag_](https://github.com/thednainus/pangea/tree/master/Analyses/Alignments/South_Africa/byCodon/noRecombinants/gag), [_pol_](https://github.com/thednainus/pangea/tree/master/Analyses/Alignments/South_Africa/byCodon/noRecombinants/pol), and [_env_](https://github.com/thednainus/pangea/tree/master/Analyses/Alignments/South_Africa/byCodon/noRecombinants/env) genes.
+You can find the files I used with the command above for [_gag_](https://github.com/thednainus/pangeaZA/tree/master/Analyses/Alignments/South_Africa/byCodon/noRecombinants/gag), [_pol_](https://github.com/thednainus/pangeaZA/tree/master/Analyses/Alignments/South_Africa/byCodon/noRecombinants/pol), and [_env_](https://github.com/thednainus/pangeaZA/tree/master/Analyses/Alignments/South_Africa/byCodon/noRecombinants/env) genes.
 
 Final trees were estimated using alignment in directory **raxml_parse_results_noIdentical**
 
@@ -260,7 +260,7 @@ For _pol_ gene, raxml identified 12 duplicates; all from CGR sequences.
 
 For _env_ gene, raxml identified 43 duplicates; all from CGR sequences.
 
-**OBS.:** When running the parse command above, it also generated a sequence alignment in which no duplicates were present. I used this alignment as a base to create the FINAL alignment to estimate phylogenetic tree (see [below](https://github.com/thednainus/pangea/wiki/Analyses-of-South-Africa-data#final-alignment)).
+**OBS.:** When running the parse command above, it also generated a sequence alignment in which no duplicates were present. I used this alignment as a base to create the FINAL alignment to estimate phylogenetic tree (see [below](https://github.com/thednainus/pangeaZA/wiki/Analyses-of-South-Africa-data#final-alignment)).
 
 **IMPORTANT WARNING:**
 
