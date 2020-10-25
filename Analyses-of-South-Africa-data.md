@@ -14,7 +14,7 @@ After removing duplicated sequences, there are a total of 2,502 sequences.
 
 ## **Step 2** 
 
-Separate DNA sequences in the alignment into gene: _gag_, _pol_ and _env_. This was done using a reference sequence for subtype C; GenBank accession number KU319528. Because I had previously analysed SA data, I knew that the majority of SA sequences are from subtype C.
+Separate DNA sequences in the alignment into gene: _gag_, _pol_ and _env_. This was done using a reference sequence for subtype C; GenBank accession number KU319528. The majority of South African sequences are from subtype C.
 
 I used the [BLAST command line applications](https://www.ncbi.nlm.nih.gov/books/NBK279690/) in terminal to separate HIV genomes by gene.
 
@@ -177,7 +177,7 @@ In the aligned version of the _env_ gene, I manually removed three hypervariable
 
 ## **Step 12**
 
-I manually merged DNA sequences for South Africa, CGRs and outgroup sequences into a single file for _gag_, _pol_ and _env_ genes and aligned them using [GeneCutter](https://www.hiv.lanl.gov/content/sequence/GENE_CUTTER/cutter.html). I always check the box for _insert HXB2(K03455) for HIV-1_ and _do not translate_. The HXB2 sequence is necessary for checking for drug resistance sites.
+I manually merged genetic sequences for South Africa, CGRs and outgroup sequences into a single file for _gag_, _pol_ and _env_ genes and aligned them using [GeneCutter](https://www.hiv.lanl.gov/content/sequence/GENE_CUTTER/cutter.html). I always check the box for _insert HXB2(K03455) for HIV-1_ and _do not translate_. The HXB2 sequence is necessary for checking for drug resistance sites.
 
 
 After getting the alignment using [GeneCutter](https://www.hiv.lanl.gov/content/sequence/GENE_CUTTER/cutter.html), I manually removed all columns in which the majority of sequences have a gap. However, I left sequence HXB2 intact (and respective columns in the rest of the alignment) because the [big.phylo R package](https://github.com/olli0601/big.phylo) requires the HXB2 sequence to check for drug resistance sites in a sequence alignment.
